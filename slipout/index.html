@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Slip Out: Arrow Puzzle</title>
+<meta name="description" content="Tap an arrow and watch it slide out. 1000 levels, 20 painted worlds. Free on the App Store.">
+<meta property="og:title" content="Slip Out: Arrow Puzzle">
+<meta property="og:description" content="Tap. Slide. Clear the board. Free on the App Store.">
+<meta property="og:image" content="icon.png">
+<link rel="icon" href="icon.png">
+<script>
+  // One link for the bios: iPhone/iPad -> App Store, Android -> Google Play.
+  var IOS = "https://apps.apple.com/app/id6836644625";
+  var ANDROID = "https://play.google.com/store/apps/details?id=com.ahmadtawil.slipout";
+  var ANDROID_LIVE = false; // set true when the Play listing is public
+  var ua = navigator.userAgent || "";
+  var isIOS = /iPhone|iPad|iPod/i.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+  var isAndroid = /Android/i.test(ua);
+  if (isIOS) location.replace(IOS);
+  else if (isAndroid && ANDROID_LIVE) location.replace(ANDROID);
+</script>
+<style>
+  :root { --coral:#FF4D4D; --sun:#FFD23F; --ink:#1F1B46; }
+  * { box-sizing:border-box; }
+  body { margin:0; min-height:100vh; display:flex; align-items:center; justify-content:center;
+    font-family:"Arial Rounded MT Bold","SF Pro Rounded",ui-rounded,system-ui,sans-serif;
+    background:radial-gradient(circle at 50% 30%, #ffb36b 0, var(--coral) 55%); color:#fff; text-align:center; padding:24px; }
+  main { max-width:380px; width:100%; }
+  .icon { width:140px; height:140px; border-radius:32px; box-shadow:0 12px 28px rgba(60,10,20,.35); }
+  h1 { font-size:40px; margin:18px 0 6px; letter-spacing:.5px; text-shadow:0 3px 0 var(--ink); }
+  p { margin:0 0 22px; font-size:17px; opacity:.95; }
+  a.btn { display:block; margin:12px 0; padding:16px; border-radius:999px; background:var(--sun); color:var(--ink);
+    font-size:19px; text-decoration:none; border:4px solid var(--ink); box-shadow:0 5px 0 var(--ink); }
+  .soon { display:block; margin:12px 0; padding:14px; border-radius:999px; border:3px dashed rgba(255,255,255,.8); font-size:16px; }
+  footer { margin-top:30px; font-size:14px; display:flex; align-items:center; justify-content:center; gap:8px; }
+  footer img { width:34px; height:34px; border-radius:50%; border:2px solid #fff; }
+</style>
+</head>
+<body>
+<main>
+  <img class="icon" src="icon.png" alt="Slip Out app icon">
+  <h1>SLIP OUT</h1>
+  <p>Tap an arrow. Watch it slide out.<br>1000 levels, 20 painted worlds.</p>
+  <a class="btn" href="https://apps.apple.com/app/id6836644625">Get it on the App Store</a>
+  <span class="soon" id="android">Android: coming soon to Google Play</span>
+  <footer><img src="../logo.png" alt="">Main Character Games</footer>
+</main>
+<script>
+  if (ANDROID_LIVE) {
+    var el = document.getElementById("android");
+    el.outerHTML = '<a class="btn" href="' + ANDROID + '">Get it on Google Play</a>';
+  }
+</script>
+</body>
+</html>
